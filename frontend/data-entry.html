@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Entry Portal - Carbon Footprint Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-home {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .nav-home:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.3);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-title {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-button:active {
+            transform: translateY(0);
+        }
+        
+        .success-message, .error-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .success-message.show, .error-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="nav-home">← Back to Home</a>
+        
+        <header>
+            <h1>📝 Data Entry Portal</h1>
+            <p style="font-size: 1.1em; opacity: 0.9;">Add and manage carbon footprint data</p>
+        </header>
+        
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="showForm('company', event)">
+                🏢 Add Company
+            </button>
+            <button class="tab-button" onclick="showForm('facility', event)">
+                🏭 Add Facility
+            </button>
+            <button class="tab-button" onclick="showForm('energy', event)">
+                ⚡ Log Energy Usage
+            </button>
+            <button class="tab-button" onclick="showForm('emission', event)">
+                💨 Record Emissions
+            </button>
+            <button class="tab-button" onclick="showForm('offset', event)">
+                🌱 Add Offsets
+            </button>
+        </div>
+        
+        <!-- Company Form -->
+        <div id="company-form" class="form-container active">
+            <h2 class="form-title">🏢 Add New Company</h2>
+            <div class="success-message" id="company-success"></div>
+            <div class="error-message" id="company-error"></div>
+            
+            <form onsubmit="submitCompany(event)">
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" required placeholder="e.g., Tesla India Pvt Ltd">
+                </div>
+                
+                <div class="form-group">
+                    <label>Sector *</label>
+                    <select id="companySector" required>
+                        <option value="">Select Sector</option>
+                        <option value="IT Services">IT Services</option>
+                        <option value="Manufacturing">Manufacturing</option>
+                        <option value="Retail">Retail</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Energy">Energy</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Country *</label>
+                    <input type="text" id="companyCountry" required placeholder="e.g., India">
+                </div>
+                
+                <div class="form-group">
+                    <label>Established Year *</label>
+                    <input type="number" id="companyYear" required min="1800" max="2024" placeholder="e.g., 2020">
+                </div>
+                
+                <button type="submit" class="submit-button">Add Company</button>
+            </form>
+        </div>
+        
+        <!-- Facility Form -->
+        <div id="facility-form" class="form-container">
+            <h2 class="form-title">🏭 Add New Facility</h2>
+            <div class="success-message" id="facility-success"></div>
+            <div class="error-message" id="facility-error"></div>
+            
+            <form onsubmit="submitFacility(event)">
+                <div class="form-group">
+                    <label>Select Company *</label>
+                    <select id="facilityCompanyId" required>
+                        <option value="">Loading companies...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Facility Name *</label>
+                    <input type="text" id="facilityName" required placeholder="e.g., Bangalore Manufacturing Unit">
+                </div>
+                
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" id="facilityLocation" required placeholder="e.g., Bangalore, Karnataka">
+                </div>
+                
+                <div class="form-group">
+                    <label>Facility Type *</label>
+                    <select id="facilityType" required>
+                        <option value="">Select Type</option>
+                        <option value="Factory">Factory</option>
+                        <option value="Office">Office</option>
+                        <option value="Warehouse">Warehouse</option>
+                        <option value="Data Center">Data Center</option>
+                        <option value="Store">Store</option>
+                        <option value="Power Plant">Power Plant</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-button">Add Facility</button>
+            </form>
+        </div>
+        
+        <!-- Energy Usage Form -->
+        <div id="energy-form" class="form-container">
+            <h2 class="form-title">⚡ Log Energy Usage</h2>
+            <div class="success-message" id="energy-success"></div>
+            <div class="error-message" id="energy-error"></div>
+            
+            <form onsubmit="submitEnergyUsage(event)">
+                <div class="form-group">
+                    <label>Select Facility *</label>
+                    <select id="energyFacilityId" required>
+                        <option value="">Loading facilities...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Usage Date *</label>
+                    <input type="date" id="energyDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Energy Source *</label>
+                    <select id="energySource" required>
+                        <option value="">Select Source</option>
+                        <option value="Solar">Solar (Renewable)</option>
+                        <option value="Wind">Wind (Renewable)</option>
+                        <option value="Hydro">Hydro (Renewable)</option>
+                        <option value="Grid Electricity">Grid Electricity</option>
+                        <option value="Coal">Coal</option>
+                        <option value="Natural Gas">Natural Gas</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Energy Consumed *</label>
+                    <input type="number" id="energyConsumed" required step="0.01" min="0" placeholder="e.g., 5000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Unit *</label>
+                    <select id="energyUnit" required>
+                        <option value="kWh">kWh (Kilowatt-hour)</option>
+                        <option value="Liters">Liters</option>
+                        <option value="Cubic Meters">Cubic Meters</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-button">Log Energy Usage</button>
+            </form>
+        </div>
+        
+        <!-- Emission Form -->
+        <div id="emission-form" class="form-container">
+            <h2 class="form-title">💨 Record Emissions</h2>
+            <div class="success-message" id="emission-success"></div>
+            <div class="error-message" id="emission-error"></div>
+            
+            <form onsubmit="submitEmission(event)">
+                <div class="form-group">
+                    <label>Select Facility *</label>
+                    <select id="emissionFacilityId" required>
+                        <option value="">Loading facilities...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Emission Date *</label>
+                    <input type="date" id="emissionDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>CO₂ Equivalent (tons) *</label>
+                    <input type="number" id="co2Equivalent" required step="0.01" min="0" placeholder="e.g., 2.5">
+                </div>
+                
+                <div class="form-group">
+                    <label>Emission Source *</label>
+                    <input type="text" id="emissionSource" required placeholder="e.g., Electricity, Coal Power, Transportation">
+                </div>
+                
+                <button type="submit" class="submit-button">Record Emissions</button>
+            </form>
+        </div>
+        
+        <!-- Offset Form -->
+        <div id="offset-form" class="form-container">
+            <h2 class="form-title">🌱 Add Carbon Offsets</h2>
+            <div class="success-message" id="offset-success"></div>
+            <div class="error-message" id="offset-error"></div>
+            
+            <form onsubmit="submitOffset(event)">
+                <div class="form-group">
+                    <label>Select Company *</label>
+                    <select id="offsetCompanyId" required>
+                        <option value="">Loading companies...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Offset Type *</label>
+                    <select id="offsetType" required>
+                        <option value="">Select Type</option>
+                        <option value="Tree Plantation">Tree Plantation</option>
+                        <option value="Renewable Energy Credits">Renewable Energy Credits</option>
+                        <option value="Carbon Credits">Carbon Credits</option>
+                        <option value="Solar Installation">Solar Installation</option>
+                        <option value="Wind Energy Investment">Wind Energy Investment</option>
+                        <option value="Direct Air Capture">Direct Air Capture</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Offset Amount (tons CO₂) *</label>
+                    <input type="number" id="offsetAmount" required step="0.01" min="0" placeholder="e.g., 1000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Offset Date *</label>
+                    <input type="date" id="offsetDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="offsetDescription" placeholder="Describe the offset initiative..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button">Add Offset</button>
+            </form>
+        </div>
+        
+        <footer>
+            <p>M S Ramaiah Institute of Technology | Database Laboratory Project</p>
+            <p style="margin-top: 10px;">Team: JEEVIKA R, PAAVANA B V, RAJURI LIKHITHA</p>
+        </footer>
+    </div>
+    
+    <script>
+        // API Base URL - Change this when deploying
+        const API_URL = 'http://localhost:5000/api';
+        
+        // Show/Hide Forms
+        function showForm(formName, event) {
+            // Hide all forms
+            document.querySelectorAll('.form-container').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-button').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected form
+            document.getElementById(`${formName}-form`).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Load data for dropdowns if needed
+            if (formName === 'facility' || formName === 'offset') {
+                loadCompanies(formName);
+            }
+            if (formName === 'energy' || formName === 'emission') {
+                loadFacilities(formName);
+            }
+        }
+        
+        // Load Companies
+        async function loadCompanies(formType) {
+            try {
+                const response = await fetch(`${API_URL}/companies`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const selectId = formType === 'facility' ? 'facilityCompanyId' : 'offsetCompanyId';
+                    const select = document.getElementById(selectId);
+                    
+                    select.innerHTML = '<option value="">Select Company</option>';
+                    result.data.forEach(company => {
+                        const option = document.createElement('option');
+                        option.value = company.CompanyID;
+                        option.textContent = company.CompanyName;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading companies:', error);
+            }
+        }
+        
+        // Load Facilities
+        async function loadFacilities(formType) {
+            try {
+                const response = await fetch(`${API_URL}/facilities`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const selectId = formType === 'energy' ? 'energyFacilityId' : 'emissionFacilityId';
+                    const select = document.getElementById(selectId);
+                    
+                    select.innerHTML = '<option value="">Select Facility</option>';
+                    result.data.forEach(facility => {
+                        const option = document.createElement('option');
+                        option.value = facility.FacilityID;
+                        option.textContent = `${facility.FacilityName} (${facility.CompanyName})`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading facilities:', error);
+            }
+        }
+        
+        // Show Message
+        function showMessage(type, formName, message) {
+            const messageDiv = document.getElementById(`${formName}-${type}`);
+            messageDiv.textContent = message;
+            messageDiv.classList.add('show');
+            
+            setTimeout(() => {
+                messageDiv.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Submit Company
+        async function submitCompany(event) {
+            event.preventDefault();
+            
+            const data = {
+                CompanyName: document.getElementById('companyName').value,
+                Sector: document.getElementById('companySector').value,
+                Country: document.getElementById('companyCountry').value,
+                EstablishedYear: parseInt(document.getElementById('companyYear').value)
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/companies`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage('success', 'company', '✅ Company added successfully!');
+                    event.target.reset();
+                } else {
+                    showMessage('error', 'company', '❌ Error: ' + result.error);
+                }
+            } catch (error) {
+                showMessage('error', 'company', '❌ Network error. Please check if backend is running on http://localhost:5000');
+            }
+        }
+        
+        // Submit Facility
+        async function submitFacility(event) {
+            event.preventDefault();
+            
+            const data = {
+                CompanyID: parseInt(document.getElementById('facilityCompanyId').value),
+                FacilityName: document.getElementById('facilityName').value,
+                Location: document.getElementById('facilityLocation').value,
+                FacilityType: document.getElementById('facilityType').value
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/facilities`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage('success', 'facility', '✅ Facility added successfully!');
+                    event.target.reset();
+                } else {
+                    showMessage('error', 'facility', '❌ Error: ' + result.error);
+                }
+            } catch (error) {
+                showMessage('error', 'facility', '❌ Network error. Please check if backend is running.');
+            }
+        }
+        
+        // Submit Energy Usage
+        async function submitEnergyUsage(event) {
+            event.preventDefault();
+            
+            const data = {
+                FacilityID: parseInt(document.getElementById('energyFacilityId').value),
+                UsageDate: document.getElementById('energyDate').value,
+                EnergySource: document.getElementById('energySource').value,
+                EnergyConsumed: parseFloat(document.getElementById('energyConsumed').value),
+                Unit: document.getElementById('energyUnit').value
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/energy-usage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage('success', 'energy', '✅ Energy usage logged successfully!');
+                    event.target.reset();
+                } else {
+                    showMessage('error', 'energy', '❌ Error: ' + result.error);
+                }
+            } catch (error) {
+                showMessage('error', 'energy', '❌ Network error. Please check if backend is running.');
+            }
+        }
+        
+        // Submit Emission
+        async function submitEmission(event) {
+            event.preventDefault();
+            
+            const data = {
+                FacilityID: parseInt(document.getElementById('emissionFacilityId').value),
+                EmissionDate: document.getElementById('emissionDate').value,
+                CO2Equivalent: parseFloat(document.getElementById('co2Equivalent').value),
+                EmissionSource: document.getElementById('emissionSource').value
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/emissions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage('success', 'emission', '✅ Emission recorded successfully!');
+                    event.target.reset();
+                } else {
+                    showMessage('error', 'emission', '❌ Error: ' + result.error);
+                }
+            } catch (error) {
+                showMessage('error', 'emission', '❌ Network error. Please check if backend is running.');
+            }
+        }
+        
+        // Submit Offset
+        async function submitOffset(event) {
+            event.preventDefault();
+            
+            const data = {
+                CompanyID: parseInt(document.getElementById('offsetCompanyId').value),
+                OffsetType: document.getElementById('offsetType').value,
+                OffsetAmount: parseFloat(document.getElementById('offsetAmount').value),
+                OffsetDate: document.getElementById('offsetDate').value,
+                Description: document.getElementById('offsetDescription').value
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/offsets`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showMessage('success', 'offset', '✅ Offset added successfully!');
+                    event.target.reset();
+                } else {
+                    showMessage('error', 'offset', '❌ Error: ' + result.error);
+                }
+            } catch (error) {
+                showMessage('error', 'offset', '❌ Network error. Please check if backend is running.');
+            }
+        }
+        
+        // Set max date to today for all date inputs
+        window.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('energyDate').setAttribute('max', today);
+            document.getElementById('emissionDate').setAttribute('max', today);
+            document.getElementById('offsetDate').setAttribute('max', today);
+        });
+    </script>
+</body>
+</html>
