@@ -474,13 +474,13 @@
         
         <footer>
             <p>M S Ramaiah Institute of Technology | Database Laboratory Project</p>
-            <p style="margin-top: 10px;">Team: JEEVIKA R, PAAVANA B V, RAJURI LIKHITHA</p>
+            <p style="margin-top: 10px;">Team: PAAVANA B V, JEEVIKA R, RAJURI LIKHITHA</p>
         </footer>
     </div>
     
     <script>
         // API Base URL - Change this when deploying
-        const API_URL = 'http://localhost:5000/api';
+       const API_URL = window.location.hostname === 'localhost' ? 'http://localhost:5001/api' : 'https://carbon-tracker-api.onrender.com/api';
         
         // Show/Hide Forms
         function showForm(formName, event) {
@@ -593,7 +593,7 @@
                     showMessage('error', 'company', '❌ Error: ' + result.error);
                 }
             } catch (error) {
-                showMessage('error', 'company', '❌ Network error. Please check if backend is running on http://localhost:5000');
+                showMessage('error', 'company', '❌ Network error. Please check if backend is running on http://localhost:3000');
             }
         }
         

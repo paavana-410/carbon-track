@@ -4,7 +4,9 @@
 // ==============================================
 
 // API Configuration
-const API_URL = 'http://localhost:5000/api';
+const API_URL = window.location.hostname === 'localhost' 
+    ? 'http://localhost:5001/api' 
+    : '/api';
 
 // Company Data Structure
 const companyData = {

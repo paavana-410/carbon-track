@@ -1,1 +1,0 @@
-source C:/Users/MyPC/OneDrive/Documents/mini/sql/create_tables.sql;

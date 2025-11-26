@@ -1,16 +1,11 @@
-<!-- index.html placeholder -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carbon Footprint Tracker - Home</title>
+    <title>Carbon Footprint Tracker</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -22,54 +17,45 @@
             padding: 20px;
         }
         
-        .container {
-            max-width: 1000px;
-            width: 100%;
-        }
+        .container { max-width: 1100px; width: 100%; text-align: center; }
         
-        header {
-            text-align: center;
-            color: white;
-            margin-bottom: 50px;
-        }
+        header { color: white; margin-bottom: 60px; }
+        
+        .logo { font-size: 4em; margin-bottom: 15px; }
         
         h1 {
             font-size: 3em;
             margin-bottom: 15px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            animation: fadeInDown 0.8s ease;
         }
         
         .subtitle {
             font-size: 1.3em;
-            opacity: 0.9;
-            animation: fadeInUp 0.8s ease 0.2s both;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        
+        .institute {
+            font-size: 0.9em;
+            opacity: 0.85;
+            margin-top: 10px;
         }
         
         .portals-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 30px;
-            margin-top: 50px;
+            margin-bottom: 40px;
         }
         
         .portal-card {
             background: white;
             border-radius: 20px;
-            padding: 40px;
+            padding: 50px 40px;
             text-align: center;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             transition: all 0.3s ease;
             cursor: pointer;
-            animation: fadeInUp 0.8s ease both;
-        }
-        
-        .portal-card:nth-child(1) {
-            animation-delay: 0.3s;
-        }
-        
-        .portal-card:nth-child(2) {
-            animation-delay: 0.5s;
         }
         
         .portal-card:hover {
@@ -78,9 +64,8 @@
         }
         
         .portal-icon {
-            font-size: 4em;
+            font-size: 5em;
             margin-bottom: 20px;
-            display: block;
         }
         
         .portal-title {
@@ -94,14 +79,14 @@
             color: #666;
             font-size: 1em;
             line-height: 1.6;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
         }
         
         .portal-button {
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
             border: none;
-            padding: 15px 35px;
+            padding: 15px 40px;
             border-radius: 30px;
             font-size: 1.1em;
             font-weight: 600;
@@ -116,105 +101,59 @@
             box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
         }
         
-        .dashboard-button {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-        }
-        
         .entry-button {
             background: linear-gradient(135deg, #f093fb, #f5576c);
         }
         
         footer {
-            text-align: center;
             color: white;
-            margin-top: 60px;
-            opacity: 0.8;
-            animation: fadeIn 1s ease 0.8s both;
+            opacity: 0.85;
+            margin-top: 40px;
         }
         
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        footer p { margin: 5px 0; }
         
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
-            
-            .subtitle {
-                font-size: 1em;
-            }
-            
-            .portals-grid {
-                grid-template-columns: 1fr;
-            }
+            h1 { font-size: 2em; }
+            .portals-grid { grid-template-columns: 1fr; gap: 20px; }
+            .portal-card { padding: 40px 30px; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🌍 Carbon Footprint Tracker</h1>
+            <div class="logo">🌍</div>
+            <h1>Carbon Footprint Tracker</h1>
             <p class="subtitle">AI-Powered Environmental Impact Management System</p>
-            <p class="subtitle" style="font-size: 0.9em; margin-top: 10px;">
-                M S Ramaiah Institute of Technology | DBMS Project
-            </p>
+            <p class="institute">M S Ramaiah Institute of Technology | DBMS Project</p>
         </header>
         
         <div class="portals-grid">
-            <!-- Dashboard Portal -->
             <div class="portal-card" onclick="window.location.href='/dashboard'">
-                <span class="portal-icon">📊</span>
+                <div class="portal-icon">📊</div>
                 <h2 class="portal-title">Analytics Dashboard</h2>
                 <p class="portal-description">
                     View real-time emissions data, AI predictions, compliance reports, 
                     and interactive visualizations
                 </p>
-                <a href="/dashboard" class="portal-button dashboard-button">
-                    Open Dashboard
-                </a>
+                <a href="/dashboard" class="portal-button">Open Dashboard</a>
             </div>
             
-            <!-- Data Entry Portal -->
             <div class="portal-card" onclick="window.location.href='/data-entry'">
-                <span class="portal-icon">📝</span>
+                <div class="portal-icon">📝</div>
                 <h2 class="portal-title">Data Entry Portal</h2>
                 <p class="portal-description">
                     Add companies, facilities, log emissions, energy usage, 
                     and carbon offset activities
                 </p>
-                <a href="/data-entry" class="portal-button entry-button">
-                    Enter Data
-                </a>
+                <a href="/data-entry" class="portal-button entry-button">Enter Data</a>
             </div>
         </div>
         
         <footer>
-            <p><strong>Team:</strong> JEEVIKA R, PAAVANA B V, RAJURI LIKHITHA</p>
-            <p style="margin-top: 10px;">Course Code: 23CSL56 | Database Laboratory</p>
+            <p><strong>Team:</strong>  PAAVANA B V, JEEVIKA R, RAJURI LIKHITHA</p>
+            <p>Course Code: 23CSL56 | Database Laboratory</p>
         </footer>
     </div>
 </body>
