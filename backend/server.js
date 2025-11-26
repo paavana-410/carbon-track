@@ -7,28 +7,26 @@ const app = express();
 const PORT = process.env.PORT || 5001;
 
 // Production CORS configuration
+// Production CORS configuration
+// Production CORS configuration
 const allowedOrigins = [
-    'https://carbon-tracker.vercel.app',
-    'https://your-vercel-app.vercel.app',
-    'http://localhost:5001',
-    'http://localhost:3000'
+    'https://carbon-tracker-mocha.vercel.app',  // Your Vercel frontend
+    'http://localhost:5001',  // Local development
+    'http://localhost:3000'   // Alternative local port
 ];
 
 app.use(cors({
     origin: function(origin, callback) {
-        // Allow requests with no origin (mobile apps, curl, Postman)
         if (!origin) return callback(null, true);
         
         if (allowedOrigins.includes(origin)) {
             callback(null, true);
         } else {
-            // Allow all origins in development
-            callback(null, true);
+            callback(null, true); // Allow all for now
         }
     },
     credentials: true
 }));
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, '../frontend')));
