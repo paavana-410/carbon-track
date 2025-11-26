@@ -141,6 +141,7 @@
                 <option value="all">All Companies</option>
             </select>
             <button onclick="resetFilter()">Reset Filter</button>
+            <button onclick="refreshDashboard()">🔄 Refresh Data</button>
             <button onclick="runAIPrediction()" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
                 🤖 AI Prediction
             </button>
@@ -269,17 +270,24 @@
             }
         }
         
-        async function loadCompanies() {
-            const res = await fetch(`${API}/companies`);
-            const { data } = await res.json();
-            
-            const select = document.getElementById('companyFilter');
-            select.innerHTML = '<option value="all">All Companies</option>';
-            data.forEach(c => {
-                select.innerHTML += `<option value="${c.CompanyID}">${c.CompanyName}</option>`;
-            });
-        }
+      async function loadCompanies() {
+    try {
+        const res = await fetch(`${API}/companies`);
+        const { data } = await res.json();
         
+        const select = document.getElementById('companyFilter');
+        select.innerHTML = '<option value="all">All Companies</option>';
+        
+        // Remove duplicates using a Set
+        const uniqueCompanies = [...new Map(data.map(c => [c.CompanyID, c])).values()];
+        
+        uniqueCompanies.forEach(c => {
+            select.innerHTML += `<option value="${c.CompanyID}">${c.CompanyName}</option>`;
+        });
+    } catch (error) {
+        console.error('Error loading companies:', error);
+    }
+}
         function filterData() {
             // Reload dashboard with filtered data
             loadDashboard();
@@ -327,6 +335,8 @@
         function downloadPDF() {
             alert('PDF download feature - implement using jsPDF library');
         }
+     
     </script>
+   
 </body>
 </html>

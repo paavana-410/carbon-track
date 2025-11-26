@@ -145,7 +145,9 @@ app.get('/api/health', async (req, res) => {
 // Get all companies
 app.get('/api/companies', async (req, res) => {
     try {
-        const [rows] = await pool.query('SELECT * FROM Companies ORDER BY CompanyName');
+        const [rows] = await pool.query(
+            'SELECT DISTINCT CompanyID, CompanyName, Sector, Country, EstablishedYear FROM Companies ORDER BY CompanyName'
+        );
         res.json({ success: true, data: rows });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });

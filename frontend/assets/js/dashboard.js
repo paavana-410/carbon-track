@@ -98,6 +98,39 @@ function predictNextMonth(historicalData) {
 // ==============================================
 // AI PREDICTION EXECUTION
 // ==============================================
+function refreshDashboard() {
+    loadDashboard();
+    loadCompanies();
+    
+    // Show toast notification
+    const toast = document.createElement('div');
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #22c55e;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        z-index: 9999;
+        animation: slideIn 0.3s ease;
+    `;
+    toast.textContent = '✅ Dashboard refreshed!';
+    document.body.appendChild(toast);
+    
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Add animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(400px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+`;
+document.head.appendChild(style);
 
 function runAIPrediction() {
     const selectedCompany = document.getElementById('companyFilter').value;
@@ -262,7 +295,39 @@ function resetFilter() {
 // ==============================================
 // API DATA FETCHING (Optional - for live data)
 // ==============================================
+function refreshDashboard() {
+    loadDashboard();
+    loadCompanies();
+    
+    // Show toast notification
+    const toast = document.createElement('div');
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #22c55e;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        z-index: 9999;
+        animation: slideIn 0.3s ease;
+    `;
+    toast.textContent = '✅ Dashboard refreshed!';
+    document.body.appendChild(toast);
+    
+    setTimeout(() => toast.remove(), 3000);
+}
 
+// Add animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(400px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+`;
+document.head.appendChild(style);
 async function fetchLiveData() {
     try {
         const response = await fetch(`${API_URL}/stats`);
